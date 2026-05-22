@@ -7,7 +7,9 @@ const Navbar = ({ user, handleLogin, handleLogout }) => {
 
   const navigate = useNavigate();
   const location = useLocation();
-
+const getProfileImage = (email) => {
+  return `https://api.dicebear.com/7.x/initials/svg?seed=${email}`;
+};
   const scrollToSection = (id) => {
     setIsMenuOpen(false);
 
@@ -82,12 +84,12 @@ const Navbar = ({ user, handleLogin, handleLogout }) => {
 
           {user ? (
             <>
-              <img
-                src={user.photoURL}
-                alt="Profile"
-                onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="w-9 h-9 rounded-full cursor-pointer border border-gray-300 hover:scale-105 transition"
-              />
+           <img
+  src={getProfileImage(user.email)}
+  alt="Profile"
+  onClick={() => setIsProfileOpen(!isProfileOpen)}
+  className="w-9 h-9 rounded-full cursor-pointer border border-gray-300 hover:scale-105 transition"
+/>
 
               {isProfileOpen && (
                 <div className="absolute right-0 top-12 w-44 bg-white shadow-lg rounded-lg border p-2 space-y-1 z-50">

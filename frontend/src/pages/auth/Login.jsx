@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom"; // ✅ add Link
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -27,16 +27,12 @@ export default function LoginPage() {
         throw new Error(data.detail || "Login failed");
       }
 
-      // ✅ STORE USER CORRECTLY
       localStorage.setItem("token", data.token);
       localStorage.setItem("mindcareUser", JSON.stringify(data.user));
 
-      // optional sync event
       window.dispatchEvent(new Event("storage"));
 
       alert("Login successful!");
-
-      // ✅ IMPORTANT: go to dashboard (not category)
       navigate("/dashboard", { replace: true });
 
     } catch (err) {
@@ -75,6 +71,14 @@ export default function LoginPage() {
         >
           {loading ? "Logging in..." : "Login"}
         </button>
+
+        {/* ✅ ADD THIS */}
+        <p className="text-center mt-4 text-sm">
+          Don't have an account?{" "}
+          <Link to="/signup" className="text-blue-600 hover:underline">
+            Sign up
+          </Link>
+        </p>
 
       </form>
     </div>
